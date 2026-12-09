@@ -1,0 +1,80 @@
+{
+  "name": "supermarket-pos",
+  "version": "1.0.0",
+  "description": "Indian Supermarket Point-of-Sale Billing System",
+  "main": "./out/main/index.js",
+  "author": "SuperMarket POS",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start-pos": "set PATH=e:\\node-v22\\node-v22.14.0-win-x64;%PATH% && electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "postinstall": "electron-vite build",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "axios": "^1.18.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.10.0",
+    "bwip-js": "^4.11.2",
+    "exceljs": "^4.4.0",
+    "fs-extra": "^11.3.6",
+    "html5-qrcode": "^2.3.8",
+    "node-cron": "^4.6.0",
+    "node-thermal-printer": "^4.6.0",
+    "papaparse": "^5.5.2",
+    "pdfkit": "^0.15.2",
+    "qrcode": "^1.5.4",
+    "recharts": "^3.10.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@electron/rebuild": "^3.7.1",
+    "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^3.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2",
+    "vite": "^6.3.5"
+  },
+  "build": {
+    "appId": "com.supermarket.pos",
+    "productName": "SuperMarket POS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**"
+    ]
+  }
+}

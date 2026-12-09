@@ -1,0 +1,22 @@
+# Node / Electron
+node_modules/
+out/
+dist/
+
+# Installers / Archives
+*.msi
+*.zip
+
+# Runtime SQLite database
+data/*.db
+data/*.db-journal
+data/*.sqlite*
+
+# Environment & IDE
+.env
+.env.local
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
